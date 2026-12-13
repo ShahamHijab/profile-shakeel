@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { background: #100D10; color: #EAE2D8; font-family: var(--font-body), system-ui, sans-serif; }
+:focus-visible { outline: 2px solid #B99A68; outline-offset: 3px; }
+.on-bone :focus-visible { outline-color: #651D2A; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
