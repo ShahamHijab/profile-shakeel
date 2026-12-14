@@ -5,7 +5,7 @@ import { site } from "@/data/site";
 import Nav from "@/components/navigation/Nav";
 import Footer from "@/components/navigation/Footer";
 
-const display = Fraunces({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const display = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-display", display: "swap" });
 const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
@@ -28,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
+        <div className="grain" aria-hidden />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-bone focus:px-4 focus:py-2 focus:text-obsidian">
           Skip to content
         </a>

@@ -90,21 +90,23 @@ export default function Story() {
         </div>
 
         <div className="pointer-events-none relative z-10 flex h-full min-h-screen flex-col justify-between px-5 pb-10 pt-28 sm:px-10">
-          <div>
-            <h1 className="max-w-3xl font-display text-5xl leading-[1.05] sm:text-7xl" style={{ opacity: mode === "3d" ? Math.max(0, 1 - p * 5) : 1 }}>
-              Every heartbeat tells a story.
+          <div style={{ opacity: mode === "3d" ? Math.max(0, 1 - p * 5) : 1 }}>
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.35em] text-champagne">Fig. 01 &middot; The human heart &middot; Faisalabad</p>
+            <h1 className="max-w-5xl font-display text-6xl font-black uppercase leading-[0.88] sm:text-8xl lg:text-9xl">
+              Every <em className="text-signal">heartbeat</em> tells a <span className="outline text-bone">story.</span>
             </h1>
-            <p className="mt-4 max-w-md text-bone/80" style={{ opacity: mode === "3d" ? Math.max(0, 1 - p * 5) : 1 }}>
-              Dr. Shakeel Ahmad, consultant cardiologist in Faisalabad.
-            </p>
+            <p className="mt-5 max-w-md text-bone/85">Dr. Shakeel Ahmad, consultant cardiologist in Faisalabad.</p>
           </div>
 
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-            <p className="max-w-sm font-display text-2xl text-bone/90" aria-live="off">{mode === "3d" ? caption.text : captions[1].text}</p>
+            <p className="max-w-sm border-l-4 border-signal pl-4 font-display text-2xl font-bold italic text-bone" aria-live="off">{mode === "3d" ? caption.text : captions[1].text}</p>
             {showAnatomy && <Anatomy onSelect={onSelect} />}
           </div>
         </div>
 
+        <svg aria-hidden viewBox="0 0 1200 80" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-28 z-0 h-16 w-full opacity-60">
+          <path className="ecg" fill="none" stroke="#E8404F" strokeWidth="3" d="M0 40 H300 L330 40 L350 8 L380 72 L405 40 H620 L640 40 L660 20 L685 60 L705 40 H1200" />
+        </svg>
         {mode === "3d" && p < 0.05 && (
           <p className="absolute bottom-4 left-1/2 z-10 -translate-x-1/2 text-sm text-bone/70">Scroll to open the heart</p>
         )}

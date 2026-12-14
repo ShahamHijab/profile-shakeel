@@ -9,6 +9,9 @@ const config: Config = {
         cardinal: "#651D2A",
         bone: "#EAE2D8",
         champagne: "#B99A68",
+        signal: "#E8404F",
+        jade: "#17665F",
+        blush: "#F2C4B8",
       },
       fontFamily: {
         display: ["var(--font-display)", "Georgia", "serif"],
