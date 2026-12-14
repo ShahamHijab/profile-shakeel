@@ -12,16 +12,15 @@ body { background: #100D10; color: #EAE2D8; font-family: var(--font-body), syste
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
-h1.font-display, h2.font-display { font-weight: 900; letter-spacing: -0.02em; }
-.grain { pointer-events: none; position: fixed; inset: 0; z-index: 90; opacity: .07; mix-blend-mode: multiply;
+h1.font-display, h2.font-display { font-weight: 400; letter-spacing: -0.025em; }
+.grain { pointer-events: none; position: fixed; inset: 0; z-index: 90; opacity: .06; mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
-.outline { color: transparent; -webkit-text-stroke: 2px currentColor; }
-.marquee { display: flex; width: max-content; animation: marquee 28s linear infinite; }
-@keyframes marquee { to { transform: translateX(-50%); } }
-.ecg { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: ecg 3.2s linear infinite; }
+.hair { border-color: rgba(185,154,104,.35); }
+.outline { color: transparent; -webkit-text-stroke: 1px currentColor; }
+.ecg { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: ecg 4s linear infinite; }
 @keyframes ecg { to { stroke-dashoffset: 0; } }
-.spin-slow { animation: spin 18s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.pop { transition: transform .15s, box-shadow .15s; box-shadow: 6px 6px 0 #100D10; }
-.pop:hover, .pop:focus-visible { transform: translate(-3px, -3px); box-shadow: 10px 10px 0 #100D10; }
-@media (prefers-reduced-motion: reduce) { .marquee, .ecg, .spin-slow { animation: none; } .ecg { stroke-dashoffset: 0; } }
+.fade-in { animation: fadein 1s ease both; }
+@keyframes fadein { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.btn { transition: background-color .25s, color .25s, border-color .25s, letter-spacing .25s; }
+.btn:hover { letter-spacing: .26em; }
+@media (prefers-reduced-motion: reduce) { .ecg, .fade-in { animation: none; } .ecg { stroke-dashoffset: 0; } .btn:hover { letter-spacing: inherit; } }

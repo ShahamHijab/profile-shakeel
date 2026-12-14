@@ -1,10 +1,9 @@
 "use client";
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { hotspots } from "@/data/site";
 
 const HeartCanvas = dynamic(() => import("@/components/3d/HeartCanvas"), { ssr: false });
 
@@ -20,31 +19,11 @@ function detectMode(): Mode {
   }
 }
 
-function Anatomy({ onSelect }: { onSelect: (id: string) => void }) {
-  const [active, setActive] = useState(hotspots[0].id);
-  const current = hotspots.find((h) => h.id === active)!;
-  return (
-    <div className="pointer-events-auto w-full max-w-sm bg-obsidian/80 p-5 backdrop-blur" role="region" aria-label="Heart anatomy guide">
-      <ul className="flex flex-wrap gap-2">
-        {hotspots.map((h) => (
-          <li key={h.id}>
-            <button type="button" aria-pressed={h.id === active} onClick={() => { setActive(h.id); onSelect(h.id); }}
-              className={`px-3 py-1.5 text-sm ${h.id === active ? "bg-cardinal text-bone" : "border border-bone/30 text-bone/80 hover:border-champagne"}`}>
-              {h.label}
-            </button>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-4 text-sm leading-relaxed" aria-live="polite"><span className="font-display text-base text-champagne">{current.label}. </span>{current.text}</p>
-    </div>
-  );
-}
-
 const captions = [
-  { max: 0.25, text: "A heart beats about once a second, every day of your life." },
-  { max: 0.55, text: "Four chambers, four valves, and a set of vessels that keep blood moving." },
-  { max: 0.85, text: "Open it up and the structure becomes clear." },
-  { max: 1.01, text: "Behind every heart is a person." },
+  { max: 0.25, text: "Before the first word, there was a rhythm." },
+  { max: 0.55, text: "It has never once asked for rest." },
+  { max: 0.85, text: "Look closer. Nothing about it is accidental." },
+  { max: 1.01, text: "And behind every heart, a person." },
 ];
 
 export default function Story() {
@@ -53,9 +32,8 @@ export default function Story() {
   const wrap = useRef<HTMLElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const progress = useRef(0);
+  const active = useRef("");
   const mobile = typeof window !== "undefined" && window.innerWidth < 768;
-  const active = useRef<string>(hotspots[0].id);
-  const onSelect = useCallback((id: string) => { active.current = id; }, []);
 
   useEffect(() => setMode(detectMode()), []);
 
@@ -78,41 +56,56 @@ export default function Story() {
     return () => ctx.revert();
   }, [mode]);
 
-  const caption = captions.find((c) => p < c.max)!;
-  const showAnatomy = mode === "static" || (p > 0.5 && p < 0.88);
+  const idx = captions.findIndex((c) => p < c.max);
+  const caption = captions[idx === -1 ? 3 : idx];
+  const intro = mode === "3d" ? Math.max(0, 1 - p * 5) : 1;
 
   return (
-    <section ref={wrap} aria-label="Heart introduction" className="relative bg-obsidian text-bone" style={{ height: mode === "3d" ? "500vh" : "auto" }}>
+    <section ref={wrap} aria-label="Introduction" className="relative bg-obsidian text-bone" style={{ height: mode === "3d" ? "500vh" : "auto" }}>
       <div className={mode === "3d" ? "sticky top-0 h-screen overflow-hidden" : "relative min-h-screen"}>
         <div ref={box} className="absolute inset-0">
           {mode === "3d" && <HeartCanvas progress={progress} active={active} mobile={mobile} />}
-          {mode === "static" && <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,#651D2A55,transparent_60%)]" />}
         </div>
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,transparent_30%,#100D10_85%)]" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_100%,#651D2A66,transparent_55%)]" />
+        <div aria-hidden className="pointer-events-none absolute inset-3 border hair sm:inset-5" />
 
-        <div className="pointer-events-none relative z-10 flex h-full min-h-screen flex-col justify-between px-5 pb-10 pt-28 sm:px-10">
-          <div style={{ opacity: mode === "3d" ? Math.max(0, 1 - p * 5) : 1 }}>
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.35em] text-champagne">Fig. 01 &middot; The human heart &middot; Faisalabad</p>
-            <h1 className="max-w-5xl font-display text-6xl font-black uppercase leading-[0.88] sm:text-8xl lg:text-9xl">
-              Every <em className="text-signal">heartbeat</em> tells a <span className="outline text-bone">story.</span>
-            </h1>
-            <p className="mt-5 max-w-md text-bone/85">Dr. Shakeel Ahmad, consultant cardiologist in Faisalabad.</p>
-          </div>
-
-          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-            <p className="max-w-sm border-l-4 border-signal pl-4 font-display text-2xl font-bold italic text-bone" aria-live="off">{mode === "3d" ? caption.text : captions[1].text}</p>
-            {showAnatomy && <Anatomy onSelect={onSelect} />}
-          </div>
-        </div>
-
-        <svg aria-hidden viewBox="0 0 1200 80" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-28 z-0 h-16 w-full opacity-60">
-          <path className="ecg" fill="none" stroke="#E8404F" strokeWidth="3" d="M0 40 H300 L330 40 L350 8 L380 72 L405 40 H620 L640 40 L660 20 L685 60 L705 40 H1200" />
+        <svg aria-hidden viewBox="0 0 1200 80" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-24 h-14 w-full opacity-50">
+          <path className="ecg" fill="none" stroke="#B99A68" strokeWidth="1.5" d="M0 40 H300 L320 40 L338 8 L368 72 L392 40 H620 L640 40 L660 20 L685 60 L705 40 H1200" />
         </svg>
-        {mode === "3d" && p < 0.05 && (
-          <p className="absolute bottom-4 left-1/2 z-10 -translate-x-1/2 text-sm text-bone/70">Scroll to open the heart</p>
+
+        <div className="pointer-events-none relative z-10 flex h-full min-h-screen flex-col justify-between px-8 pb-14 pt-28 sm:px-16">
+          <div style={{ opacity: intro }}>
+            <p className="mb-5 text-[11px] uppercase tracking-[0.45em] text-champagne">No. 01 &nbsp;&middot;&nbsp; The human heart</p>
+            <h1 className="max-w-5xl font-display text-6xl leading-[0.95] sm:text-8xl lg:text-[9rem]">
+              Every <em className="text-champagne">heartbeat</em><br />tells a story.
+            </h1>
+            <p className="mt-6 max-w-sm text-sm leading-relaxed text-bone/70">
+              Dr. Shakeel Ahmad. Consultant cardiologist, Faisalabad.
+            </p>
+          </div>
+
+          <div className="flex items-end justify-between gap-8">
+            <p key={idx} className="fade-in max-w-xl font-display text-3xl italic leading-snug text-bone sm:text-4xl" aria-live="off">
+              {mode === "3d" ? caption.text : captions[0].text}
+            </p>
+            <p className="hidden text-right text-[10px] uppercase leading-loose tracking-[0.35em] text-bone/50 md:block">
+              31.4504&deg; N<br />73.1350&deg; E
+            </p>
+          </div>
+        </div>
+
+        {mode === "3d" && (
+          <>
+            <div aria-hidden className="absolute right-8 top-1/2 z-10 hidden h-40 w-px -translate-y-1/2 bg-champagne/20 sm:block">
+              <div className="w-px bg-champagne" style={{ height: `${p * 100}%` }} />
+            </div>
+            {p < 0.05 && <p className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 text-[10px] uppercase tracking-[0.4em] text-bone/60">Scroll</p>}
+          </>
         )}
         {mode === "static" && (
-          <div className="pointer-events-auto absolute bottom-10 right-10 hidden md:block">
-            <Link href="/appointments" className="bg-cardinal px-5 py-3">Book a consultation</Link>
+          <div className="pointer-events-auto absolute bottom-14 right-16 hidden md:block">
+            <Link href="/appointments" className="btn border border-champagne px-5 py-3 text-[11px] uppercase tracking-[0.22em] text-champagne hover:bg-champagne hover:text-obsidian">Book a consultation</Link>
           </div>
         )}
       </div>
